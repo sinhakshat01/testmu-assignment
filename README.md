@@ -6,8 +6,6 @@ A working Playwright regression framework covering Login, Dashboard/Inventory, a
 
 ## Important: tests run without any API key
 
-The core Playwright UI and API tests do **not** need an OpenAI API key.
-
 clone/upload this repository and run:
 
 ```bash
