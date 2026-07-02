@@ -1,0 +1,5 @@
+import { test, expect } from '@playwright/test';
+test.beforeEach(async({page})=>{await page.goto('/');await page.locator('[data-test="username"]').fill('standard_user');await page.locator('[data-test="password"]').fill('secret_sauce');await page.locator('[data-test="login-button"]').click();});
+test('dashboard displays products',async({page})=>{await expect(page.locator('.title')).toHaveText('Products');await expect(page.locator('.inventory_item')).toHaveCount(6);});
+test('user can add product to cart',async({page})=>{await page.locator('[data-test="add-to-cart-sauce-labs-backpack"]').click();await expect(page.locator('.shopping_cart_badge')).toHaveText('1');});
+test('user can sort products',async({page})=>{await page.locator('[data-test="product_sort_container"]').selectOption('lohi');await expect(page.locator('.inventory_item_price').first()).toHaveText('$7.99');});

@@ -1,0 +1,5 @@
+import { test, expect } from '@playwright/test';
+const headers={'x-api-key':'reqres-free-v1'};
+test('GET users returns 200',async({request})=>{const r=await request.get('https://reqres.in/api/users?page=2',{headers});expect(r.status()).toBe(200);const b=await r.json();expect(b.data.length).toBeGreaterThan(0);expect(b.data[0]).toHaveProperty('email');});
+test('POST creates user',async({request})=>{const r=await request.post('https://reqres.in/api/users',{headers:{...headers,'Content-Type':'application/json'},data:{name:'Akshat',job:'SDET-1'}});expect(r.status()).toBe(201);const b=await r.json();expect(b.name).toBe('Akshat');expect(b).toHaveProperty('id');});
+test('unknown user returns 404',async({request})=>{const r=await request.get('https://reqres.in/api/users/99999',{headers});expect(r.status()).toBe(404);});

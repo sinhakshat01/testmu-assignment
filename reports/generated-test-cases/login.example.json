@@ -1,0 +1,1 @@
+{"module":"Login","testCases":[{"id":"LOGIN-001","title":"Valid login","priority":"P0","type":"positive","preconditions":["Active user"],"steps":["Enter valid credentials","Click Login"],"expectedResult":"Products page is shown"}]}

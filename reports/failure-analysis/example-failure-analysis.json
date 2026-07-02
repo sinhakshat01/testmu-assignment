@@ -1,0 +1,1 @@
+{"failureCategory":"assertion","rootCauseHypothesis":"Expected text differs from actual text.","confidence":0.9,"evidence":["Assertion mismatch"],"recommendedAction":"Confirm requirement before changing assertion.","shouldRetry":false}
